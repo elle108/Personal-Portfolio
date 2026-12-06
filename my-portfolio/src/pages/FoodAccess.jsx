@@ -79,9 +79,9 @@ function Block({ block }) {
       return (
         <figure>
           <ChartFrame
-            src="/food-access/chart.html"
+            src={block.distance === "10" ? "/food-access/chart.html?distance=10" : "/food-access/chart.html"}
             name="food-access"
-            title="Percent of people living far from a supermarket by state, with a 1 mile / 10 mile switch (Altair)"
+            title={`Percent of people living far from a supermarket by state, showing ${block.distance === "10" ? "10 miles" : "1 mile"} (Altair)`}
             height={900}
             minWidth={640}
           />
@@ -113,8 +113,9 @@ function FoodAccess() {
             <Sparkle className="h-3 w-3 text-pink" /> Design study
           </p>
           <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl">{story.title}</h1>
-          <p className="mt-4 text-lg italic leading-relaxed text-ink-soft">{story.subtitle}</p>
-          <p className="mt-2 font-semibold text-ink-soft">{story.byline}</p>
+          <p className="mt-4 text-lg text-ink-soft">
+            <strong className="font-bold text-ink">Name:</strong> {story.name}
+          </p>
         </header>
 
         <div className="space-y-5 text-lg leading-relaxed text-ink">

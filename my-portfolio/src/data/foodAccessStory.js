@@ -1,12 +1,11 @@
 // Content for the food access design study page (/projects/food-access).
-// Block types: "h2", "p", "list" (bullets), "olist" (numbered), "table", "chart", "figure"
+// Block types: "h2", "p", "list" (bullets), "olist" (numbered), "table", "chart" (distance "1" or "10"), "figure"
 // A "p" can use `parts` (strings and { text, href } links) or `lead` (bold label) + `text`.
 
 export const foodAccessStory = {
   path: "/projects/food-access",
-  title: "Distance to Supermarkets by State",
-  subtitle: "a mini design study using USDA food access data",
-  byline: "By Elle Miller",
+  title: "Mini Design Study: Distance to Supermarkets by State",
+  name: "Elle Miller",
   blocks: [
     { type: "h2", text: "1. Learning" },
     {
@@ -80,8 +79,7 @@ export const foodAccessStory = {
       type: "p",
       text: "My low-fi prototype is a horizontal bar chart with one bar for each state, sorted from highest to lowest. Above the chart, there are buttons to switch between 1 mile and 10 miles, and a dashed line shows the U.S. average. When you hover over a bar, a tooltip shows that state's exact numbers.",
     },
-    // Drop the prototype image in public/food-access/ and set `src` to show it here
-    { type: "figure", src: null, caption: "Figure 1. Low-fi prototype (placeholder data)" },
+    { type: "figure", src: "/food-access/prototype.png", caption: "Figure 1. Low-fi prototype (placeholder data)" },
     {
       type: "p",
       text: "I chose a sorted bar chart because bar length is easy to compare and sorting makes it easy to find the top and bottom states (Task 1). I went with horizontal bars since they fit the state names better. The buttons let the user compare the two distances (Task 2) without needing two big charts, and the average line makes it easy to see which states are above or below average.",
@@ -104,11 +102,7 @@ export const foodAccessStory = {
       type: "p",
       text: "Before landing on the final version, I tried putting both distances on the same chart as grouped bars. The 10 mile bars were tiny next to the 1 mile bars, which made them really hard to compare, so I switched to using buttons instead.",
     },
-    {
-      type: "chart",
-      caption:
-        "Final visualization. Click 1 mile or 10 miles to switch distances (the bars re-sort), and hover over a bar to see that state's exact numbers.",
-    },
+    { type: "chart", distance: "1", caption: "Figure 2. Final visualization showing the 1 mile distance" },
 
     { type: "h2", text: "6. Deploy" },
     {
@@ -121,6 +115,7 @@ export const foodAccessStory = {
       lead: "Task 2:",
       text: "When I switched to 10 miles, the ranking changed a lot. North Dakota is the highest (17.2%), followed by South Dakota (13.5%), Montana (11.2%), Alaska (9.1%), Wyoming (9.1%), and New Mexico (8.4%), compared to a U.S. average of 1.7%. North Dakota was only 29th at 1 mile, but it is first at 10 miles. Connecticut, Delaware, and DC have almost no one more than 10 miles from a supermarket. This shows that the Plains and Mountain states have a different kind of problem. Fewer people overall live far from a store, but the ones who do are really far away.",
     },
+    { type: "chart", distance: "10", caption: "Figure 3. Final visualization showing the 10 mile distance" },
 
     { type: "h2", text: "7. Iterate" },
     {

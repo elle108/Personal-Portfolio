@@ -38,6 +38,14 @@
           throw error;
       }
       const el = document.getElementById('vis');
+      // chart.html?distance=10 opens on the 10 miles view (used for Figure 3 on the portfolio page)
+      if (new URLSearchParams(location.search).get("distance") === "10") {
+        (function setDistance(node) {
+          if (!node || typeof node !== "object") return;
+          (node.params || []).forEach(function (p) { if (p.name === "distance") p.value = "10 miles"; });
+          Object.values(node).forEach(setDistance);
+        })(spec);
+      }
       vegaEmbed("#vis", spec, embedOpt)
         .catch(error => showError(el, error));
     })(vegaEmbed);
