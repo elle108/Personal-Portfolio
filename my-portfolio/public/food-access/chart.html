@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Same fonts as the portfolio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
+  <style>body { margin: 0; font-family: Quicksand, sans-serif; color: #4a3f55; }</style>
+
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "font": "Quicksand"}, "layer": [{"data": {"name": "data-39461324dcbf25a7a3ebcd005848f14b"}, "mark": {"type": "bar", "color": "#4C78A8"}, "encoding": {"tooltip": [{"field": "State", "type": "nominal"}, {"field": "1 mile", "title": "% more than 1 mile", "type": "quantitative"}, {"field": "10 miles", "title": "% more than 10 miles", "type": "quantitative"}, {"field": "Population", "format": ",", "type": "quantitative"}], "x": {"field": "percent", "title": "% of people living farther than this from a supermarket", "type": "quantitative"}, "y": {"field": "State", "sort": "-x", "title": null, "type": "nominal"}}, "transform": [{"calculate": "distance == '1 mile' ? datum['1 mile'] : datum['10 miles']", "as": "percent"}]}, {"data": {"name": "data-d285a7403ed98ae579761d64a864032b"}, "mark": {"type": "rule", "color": "black", "strokeDash": [4, 4]}, "encoding": {"x": {"field": "avg", "type": "quantitative"}}, "transform": [{"calculate": "distance == '1 mile' ? 39.8 : 1.7", "as": "avg"}]}, {"data": {"name": "data-d285a7403ed98ae579761d64a864032b"}, "mark": {"type": "text", "align": "left", "dx": 4, "dy": -8}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"field": "avg", "type": "quantitative"}, "y": {"value": 0}}, "transform": [{"calculate": "distance == '1 mile' ? 39.8 : 1.7", "as": "avg"}, {"calculate": "'U.S. average: ' + datum.avg + '%'", "as": "text"}]}], "height": 750, "params": [{"name": "distance", "bind": {"input": "radio", "options": ["1 mile", "10 miles"], "name": "Distance: "}, "value": "1 mile"}], "title": {"text": "Percent of people living far from a supermarket, by state", "subtitle": ["Use the buttons below the chart to switch between 1 mile and 10 miles", "Source: USDA Food Access Research Atlas (CORGIS), 2010 Census population"]}, "width": 450, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-39461324dcbf25a7a3ebcd005848f14b": [{"State": "Alabama", "Population": 4779736, "1 mile": 61.4, "10 miles": 2.6}, {"State": "Alaska", "Population": 710231, "1 mile": 54.0, "10 miles": 9.1}, {"State": "Arizona", "Population": 6392017, "1 mile": 35.5, "10 miles": 3.9}, {"State": "Arkansas", "Population": 2915918, "1 mile": 60.9, "10 miles": 5.9}, {"State": "California", "Population": 37253956, "1 mile": 18.5, "10 miles": 0.5}, {"State": "Colorado", "Population": 5029196, "1 mile": 34.4, "10 miles": 2.2}, {"State": "Connecticut", "Population": 3574097, "1 mile": 41.9, "10 miles": 0.0}, {"State": "Delaware", "Population": 897934, "1 mile": 45.7, "10 miles": 0.0}, {"State": "District of Columbia", "Population": 601723, "1 mile": 4.6, "10 miles": 0.0}, {"State": "Florida", "Population": 18801310, "1 mile": 35.0, "10 miles": 0.7}, {"State": "Georgia", "Population": 9687653, "1 mile": 54.8, "10 miles": 1.1}, {"State": "Hawaii", "Population": 1360301, "1 mile": 37.2, "10 miles": 0.8}, {"State": "Idaho", "Population": 1567582, "1 mile": 48.5, "10 miles": 4.7}, {"State": "Illinois", "Population": 12830632, "1 mile": 31.4, "10 miles": 1.3}, {"State": "Indiana", "Population": 6483802, "1 mile": 54.8, "10 miles": 1.1}, {"State": "Iowa", "Population": 3046355, "1 mile": 45.8, "10 miles": 5.2}, {"State": "Kansas", "Population": 2853118, "1 mile": 43.7, "10 miles": 5.5}, {"State": "Kentucky", "Population": 4339367, "1 mile": 58.3, "10 miles": 2.1}, {"State": "Louisiana", "Population": 4533372, "1 mile": 50.0, "10 miles": 3.2}, {"State": "Maine", "Population": 1328361, "1 mile": 65.1, "10 miles": 2.2}, {"State": "Maryland", "Population": 5773552, "1 mile": 35.4, "10 miles": 0.1}, {"State": "Massachusetts", "Population": 6547629, "1 mile": 35.9, "10 miles": 0.1}, {"State": "Michigan", "Population": 9883640, "1 mile": 46.4, "10 miles": 0.8}, {"State": "Minnesota", "Population": 5303925, "1 mile": 47.9, "10 miles": 3.9}, {"State": "Mississippi", "Population": 2967297, "1 mile": 68.7, "10 miles": 6.5}, {"State": "Missouri", "Population": 5988927, "1 mile": 48.6, "10 miles": 3.0}, {"State": "Montana", "Population": 989415, "1 mile": 51.6, "10 miles": 11.2}, {"State": "Nebraska", "Population": 1826341, "1 mile": 37.3, "10 miles": 6.9}, {"State": "Nevada", "Population": 2700551, "1 mile": 27.7, "10 miles": 1.6}, {"State": "New Hampshire", "Population": 1316470, "1 mile": 65.2, "10 miles": 0.8}, {"State": "New Jersey", "Population": 8791894, "1 mile": 30.0, "10 miles": 0.1}, {"State": "New Mexico", "Population": 2059179, "1 mile": 49.2, "10 miles": 8.4}, {"State": "New York", "Population": 19378102, "1 mile": 23.4, "10 miles": 0.4}, {"State": "North Carolina", "Population": 9535483, "1 mile": 55.9, "10 miles": 0.8}, {"State": "North Dakota", "Population": 672591, "1 mile": 43.9, "10 miles": 17.2}, {"State": "Ohio", "Population": 11536504, "1 mile": 46.1, "10 miles": 0.6}, {"State": "Oklahoma", "Population": 3751351, "1 mile": 50.9, "10 miles": 5.2}, {"State": "Oregon", "Population": 3831074, "1 mile": 33.7, "10 miles": 2.0}, {"State": "Pennsylvania", "Population": 12702379, "1 mile": 42.7, "10 miles": 0.5}, {"State": "Rhode Island", "Population": 1052567, "1 mile": 32.6, "10 miles": 0.1}, {"State": "South Carolina", "Population": 4625364, "1 mile": 60.9, "10 miles": 1.7}, {"State": "South Dakota", "Population": 814180, "1 mile": 52.9, "10 miles": 13.5}, {"State": "Tennessee", "Population": 6346105, "1 mile": 59.1, "10 miles": 1.3}, {"State": "Texas", "Population": 25145561, "1 mile": 39.6, "10 miles": 1.9}, {"State": "Utah", "Population": 2763885, "1 mile": 32.3, "10 miles": 1.7}, {"State": "Vermont", "Population": 625741, "1 mile": 64.3, "10 miles": 2.1}, {"State": "Virginia", "Population": 8001024, "1 mile": 42.7, "10 miles": 1.5}, {"State": "Washington", "Population": 6724540, "1 mile": 38.6, "10 miles": 1.3}, {"State": "West Virginia", "Population": 1852994, "1 mile": 66.3, "10 miles": 3.8}, {"State": "Wisconsin", "Population": 5686986, "1 mile": 47.2, "10 miles": 2.4}, {"State": "Wyoming", "Population": 563626, "1 mile": 56.6, "10 miles": 9.1}], "data-d285a7403ed98ae579761d64a864032b": [{"x": 0}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+<script>
+// Tell the portfolio page how tall this chart is so its frame can fit it
+new ResizeObserver(() => {
+  parent.postMessage({ candyChart: "food-access", height: document.body.scrollHeight }, "*");
+}).observe(document.body);
+</script>
+</body>
+</html>

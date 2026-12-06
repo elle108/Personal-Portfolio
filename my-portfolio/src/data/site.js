@@ -124,6 +124,15 @@ export const projects = [
     path: "/projects/halloween-candy",
   },
   {
+    title: "Distance to Supermarkets by State",
+    org: "GVSU",
+    description:
+      "A mini design study using USDA food access data, with an interactive Altair bar chart that compares how many people live 1 mile and 10 miles from a supermarket in each state.",
+    tech: ["Altair", "Python", "pandas", "Data Visualization"],
+    category: "Data & ML",
+    path: "/projects/food-access",
+  },
+  {
     title: "AI-Assisted Test Plan Generator",
     org: "National Heritage Academies",
     description:

@@ -7,6 +7,7 @@ import ScrollManager from "./components/ScrollManager.jsx";
 import Home from "./pages/Home.jsx";
 import Personal from "./pages/Personal.jsx";
 import CandyStory from "./pages/CandyStory.jsx";
+import FoodAccess from "./pages/FoodAccess.jsx";
 
 // Admin pages pull in Firebase Auth, so they load only when visited
 const Login = lazy(() => import("./components/Login.jsx"));
@@ -33,6 +34,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/personal" element={<Personal />} />
             <Route path="/projects/halloween-candy" element={<CandyStory />} />
+            <Route path="/projects/food-access" element={<FoodAccess />} />
             <Route path="/login" element={<Login />} />
             <Route path="/admin" element={<Admin />} />
             {/* Old page URLs now point to sections on the home page */}
